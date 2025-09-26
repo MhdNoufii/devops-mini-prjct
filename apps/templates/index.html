@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="{% static 'script/script.js' %}"></script>
+</head>
+<body>
+    <form >
+        <label > Name :</label>
+        <input type="text" id="name" name="name" placeholder="enter name" required><br><br>
+
+        <label > Age :</label>
+        <input type="number" id="age" name="age" placeholder="enter age" required><br><br>
+
+        <label > Number :</label>
+        <input type="number" id="number" name="number" placeholder="enter number" required><br><br>
+
+        <label > Email :</label>
+        <input type="text" id="mail" name="mail" placeholder="enter mail" required><br><br>
+
+        <button id="btn" type="button"> Submit </button>
+    </form>
+
+    <div class="container" style="display: none; top: 30%; left: 40%; background-color: black; color: white; padding: 20px; position: fixed;">
+        <form >
+            {% csrf_token %}
+            <h2><center> Entries </center></h2>
+            Name : <span id="nme"></span><br><br>
+            Age : <span id="dage"></span><br><br>
+            Number : <span id="num"></span><br><br>
+            Email : <span id="dmail"></span><br><br>
+
+            <button id="cnf" style="background-color: darkseagreen; color: black;"> Confirm</button>
+        </form>
+        <button id="cls"> Close </button>
+    </div>
+</body>
+</html>
